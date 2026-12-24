@@ -50,7 +50,8 @@
 
   var q = 0.85, qMin = lite ? 0.5 : 0.45;   /* render scale, adjusts itself */
   var FLOW = 2;   /* water speed multiplier: 1 = old (almost still), 2 = calm flow, 3 = faster */
-  var minDt = 0, lastDraw = 0, lastSY = -1, still = false, tStill = 0;
+  var raf = 0, minDt = 0,
+      lastDraw = 0, lastSY = -1, still = false, tStill = 0;
   var cur = { H: 0, N: 3 }, tgt = { H: 0, N: 3 }, first = true;
   /* P = length of one river bend in px. Same value the old code ended up with (page height / bends), but it is
      LOCKED: set once at load and only again when the screen WIDTH changes. Content growing, reels loading or the
@@ -91,7 +92,7 @@
   }
 
   function draw(ms) {
-    if (minDt && !still && lastDraw && scrollY === lastSY && ms - lastDraw < minDt - 3) { requestAnimationFrame(draw); return; }   /* 30 fps cap on lite, but never while scrolling */
+    if (minDt && !still && lastDraw && scrollY === lastSY && ms - lastDraw < minDt - 3) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); return; }
     lastDraw = ms; lastSY = scrollY;
     var dt = last ? ms - last : 16; last = ms;
     if (reduce) { cur.H = tgt.H; cur.N = tgt.N; }
@@ -114,7 +115,7 @@
     if (!still) tStill = ms / 1000;
     gl.uniform1f(U.t, reduce ? 0 : (still ? tStill : ms / 1000) * FLOW);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    if (!reduce && !document.hidden && !still) requestAnimationFrame(draw);
+    if (!reduce && !document.hidden && !still) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
   }
 
   function onResize() {
@@ -124,7 +125,10 @@
     if (w !== lastW) lockPer();
     if (reduce) draw(0);
   }
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && !reduce) { last = 0; requestAnimationFrame(draw); } });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else if (!reduce) { last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+  });
   addEventListener("resize", onResize);
   addEventListener("load", function () { lockPer(); onResize(); });
   if (window.ResizeObserver) new ResizeObserver(targets).observe(document.body);   /* content grew or shrank: ease, do not jump */
@@ -136,5 +140,5 @@
     pend = true; requestAnimationFrame(function (t) { pend = false; draw(t); });
   }, { passive: true });
   size(); targets(); lockPer();
-  if (reduce) draw(0); else requestAnimationFrame(draw);
+  if (reduce) draw(0); else raf = requestAnimationFrame(draw);
 })();
