@@ -213,16 +213,16 @@ featured: [
   /* Reels. For each one: "instagram" is the full reel link. "video" = short preview WITH sound (the visitor can turn it on),
       "poster" = cover image, both in assets/reels/. "ratio" is "9/16" for vertical or "16/9" for horizontal videos.
      "likes" and "views" are optional (leave them out to hide). */
-  reels: [
+   reels: [
     { title: "Nyay Official", client: "Nyay Official", ratio: "9/16", video: "assets/reels/nyaay.mp4", poster: "assets/reels/nyaay.jpg", instagram: "https://www.instagram.com/reel/DaDMVPlv2PX/" },
     { title: "The Mangaluru Kitchen", client: "The Mangaluru Kitchen", ratio: "16/9", video: "assets/reels/mangaluru-kitchen.mp4", poster: "assets/reels/mangaluru-kitchen.jpg", instagram: "https://www.instagram.com/reel/DTE0mZyD2LD/" },
     { title: "Skylight", client: "Skylight", ratio: "16/9", video: "assets/reels/skylight.mp4", poster: "assets/reels/skylight.jpg", instagram: "https://www.instagram.com/reel/DTW84tdCBuL/" },
-    /*   add new*/  
+    /*   add new*/
     { title: "Art-interiorz", client: "Client name", ratio: "9/16", video: "assets/reels/art-interiorz.mp4", poster: "assets/reels/art-interiorz.jpg", instagram: "https://www.instagram.com/reel/Dd6ep59TIC5/?jplx=MW5sNW50ZWw3cTB5cg==" },
     { title: "shiv-kailasa", client: "Client name", ratio: "9/16", video: "assets/reels/shiv-kailasa.mp4", poster: "assets/reels/shiv-kailasa.jpg", instagram: "https://www.instagram.com/reel/DeWP2PvyLr4/?hvrq=Mm5odjZlNnJnYjMx" },
     { title: "The Nest", client: "Client name", ratio: "9/16", video: "assets/reels/the-nest.mp4", poster: "assets/reels/the-nest.jpg", instagram: "https://www.instagram.com/reel/DfMJFBOOWUs/?jplx=MWU4eTlkYjJvcGJpbQ==" },
-    { title: "Design-edge", client: "Client name", ratio: "9/16", video: "assets/reels/design-edge.mp4", poster: "assets/reels/design-edge.jpg",  }
-
+    { title: "Design-edge", client: "Client name", ratio: "9/16", video: "assets/reels/design-edge.mp4", poster: "assets/reels/design-edge.jpg", instagram: "https://www.instagram.com/rivahstudios.in" },
+    { title: "Slaps", client: "Slaps", ratio: "9/16", video: "assets/reels/slaps.mp4", poster: "assets/reels/slaps.jpg", instagram: "https://www.instagram.com/rivahstudios.in" }
   ],
   /* FAQ. Review every answer so it matches how you really work (pricing, timelines, reporting, contracts).
      "for" can be: all, small, big, creator. */
