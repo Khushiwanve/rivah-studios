@@ -1,0 +1,4 @@
+[build]
+  base = "rivah-studios"
+  command = "pip install pillow && python3 build.py"
+  publish = "dist"
