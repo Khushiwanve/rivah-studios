@@ -104,5 +104,29 @@
       });
     }, { threshold: 0.5 });
     vids.forEach(function (v) { pre.observe(v); io.observe(v); });
+
   }
 })();
+
+
+/* phone: dots + swipe hint under the reel row */
+window.addEventListener("load", function () {
+  var row = document.getElementById("reels-grid");
+  if (!row || row.children.length < 2) return;
+  var nav = document.createElement("div"), hint = document.createElement("p");
+  nav.className = "reel-dots"; hint.className = "reel-hint"; hint.textContent = "Swipe for more →";
+  nav.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < row.children.length; i++) nav.appendChild(document.createElement("i"));
+  row.after(nav, hint);
+  function update() {
+    var left = row.getBoundingClientRect().left, best = 0, min = Infinity;
+    for (var i = 0; i < nav.children.length; i++) {
+      var d = Math.abs(row.children[i].getBoundingClientRect().left - left - 20);
+      if (d < min) { min = d; best = i; }
+    }
+    if (row.scrollLeft >= row.scrollWidth - row.clientWidth - 4) best = nav.children.length - 1;
+    for (var j = 0; j < nav.children.length; j++) nav.children[j].classList.toggle("on", j === best);
+  }
+  row.addEventListener("scroll", update, { passive: true });
+  update();
+});

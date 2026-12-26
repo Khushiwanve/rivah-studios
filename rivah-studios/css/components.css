@@ -259,3 +259,12 @@ dialog ul{margin:.3rem 0 0;padding-left:1.1rem}
   }
 }
 .reels{-webkit-mask-image:none;mask-image:none}
+
+/* reel dots (phone only) */
+.reel-dots,.reel-hint{display:none}
+@media (max-width:700px){
+  .reel-dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+  .reel-dots i{width:7px;height:7px;border-radius:9px;background:#1a2438;opacity:.25;transition:width .2s,opacity .2s}
+  .reel-dots i.on{width:20px;opacity:1}
+  .reel-hint{display:block;text-align:center;margin:8px 0 0;font-size:.85rem;font-weight:600;color:#2f4a7a}
+}
